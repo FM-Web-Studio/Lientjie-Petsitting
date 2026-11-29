@@ -1,13 +1,13 @@
 import {
-  collection, doc, getDocs, addDoc, updateDoc, deleteDoc,
+  collection, doc, getDocs, addDoc, updateDoc, deleteDoc, query, limit,
 } from 'firebase/firestore';
 import { db } from './app.js';
-import { COLLECTIONS } from './config.js';
+import { COLLECTIONS, PUBLIC_LIST_LIMIT } from './config.js';
 
 const col = () => collection(db, COLLECTIONS.services);
 
 export async function getServices(activeOnly = true) {
-  const snap = await getDocs(col());
+  const snap = await getDocs(query(col(), limit(PUBLIC_LIST_LIMIT)));
   return snap.docs
     .map((d) => ({ id: d.id, ...d.data() }))
     .filter((d) => !activeOnly || d.active !== false)

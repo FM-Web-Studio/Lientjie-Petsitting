@@ -71,7 +71,7 @@ export default function Footer() {
       <div className={`container ${styles.inner}`}>
         <div className={styles.brand}>
           <Link to="/" className={styles.logoRow}>
-            <img src="/logo.png" alt="" className={styles.logoImg} width="52" height="52" />
+            <img src="/logo.webp" alt="" className={styles.logoImg} width="52" height="52" />
             <span className={styles.logo}>{brand.brandName}</span>
           </Link>
           <p className={styles.tagline}>{brand.footerTagline}</p>

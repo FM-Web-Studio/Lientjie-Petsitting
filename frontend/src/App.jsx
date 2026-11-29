@@ -12,6 +12,7 @@ import BackToTop from './components/BackToTop';
 import PageSkeleton from './components/PageSkeleton';
 import ScrollProgress from './components/ScrollProgress';
 import PawBurst from './components/PawBurst';
+import ErrorBoundary from './components/ErrorBoundary';
 import useMomentumScroll, { getLenis } from './hooks/useMomentumScroll.js';
 import { Home, Services, Gallery, Reviews, Contact, Bio, Admin, NotFound, Privacy, Terms } from './pages';
 import styles from './App.module.css';
@@ -35,7 +36,7 @@ function PublicLayout() {
       <ScrollProgress />
       <Navigation />
       <main id="main" className={styles.main} tabIndex={-1}>
-        <Suspense fallback={<PageSkeleton />}><Outlet /></Suspense>
+        <ErrorBoundary key={pathname}><Suspense fallback={<PageSkeleton />}><Outlet /></Suspense></ErrorBoundary>
       </main>
       <Footer />
       <BackToTop />
@@ -89,7 +90,7 @@ export default function App() {
           <ContentProvider>
             <DataProvider>
               <BrowserRouter>
-                <AppRoutes />
+                <ErrorBoundary><AppRoutes /></ErrorBoundary>
                 <Toast />
               </BrowserRouter>
             </DataProvider>

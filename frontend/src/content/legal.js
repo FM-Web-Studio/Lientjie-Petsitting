@@ -2,7 +2,7 @@
 // A block is a paragraph (string) or a bullet list (array). [text](url) becomes a link.
 // Change LEGAL_UPDATED whenever the meaning of either document changes.
 
-export const LEGAL_UPDATED = '4 November 2026';
+export const LEGAL_UPDATED = '29 November 2026';
 
 // reCAPTCHA only loads once App Check has a site key, so the policy only mentions it then.
 const SPAM_CHECK = Boolean(import.meta.env.FIREBASE_APPCHECK_SITE_KEY);
@@ -91,7 +91,7 @@ export const privacyPolicy = (who) => ({
       heading: 'Your rights',
       blocks: [
         'You may ask whether information about you is held, to see it, to correct it, or to delete it. You may object to its use and, where the GDPR applies, ask for it to be restricted or handed over in a portable form. Where you agreed to something, such as publishing a review, you can withdraw that at any time. Use the contact details above. You will get an answer within 30 days, free of charge.',
-        'If you are unhappy with how your information was handled, you may complain to the [Information Regulator of South Africa](https://inforegulator.org.za). If you are in the EU or UK, you may also complain to your local data-protection authority. Please get in touch first, so it can be put right.',
+        'If you are unhappy with how your information was handled, you may complain to the [Information Regulator of South Africa](https://inforegulator.org.za) at [complaints.IR@inforegulator.org.za](mailto:complaints.IR@inforegulator.org.za). If you are in the EU or UK, you may also complain to your local data-protection authority. Please get in touch first, so it can be put right.',
       ],
     },
     {
@@ -123,8 +123,10 @@ export const termsOfUse = (who) => ({
       heading: 'Who we are',
       blocks: [
         [
-          `Name: ${who.brand}, run by ${who.owner}.`,
-          `Area: ${who.location}.`,
+          `Name: ${who.brand}, run by ${who.business.legalName}.`,
+          `Legal status: ${who.business.legalStatus}.`,
+          `Physical address for legal notices: ${who.business.address}.`,
+          `Area served: ${who.location}.`,
           `Contact: ${reachLine(who)}.`,
           `Website: ${who.site}.`,
         ],
@@ -137,6 +139,19 @@ export const termsOfUse = (who) => ({
         'The site describes the pet-care services on offer. It is an invitation to get in touch, not a booking. A booking is only confirmed when you and the business agree it directly, by message, email or phone, with the dates, the care your pet needs and the price set out in a quote. That agreement, and your rights under the Consumer Protection Act, 2008, govern the service itself.',
         'Prices on the Services page are for each service as described there, in South African rand. Anything beyond that, such as extra visits, longer distances or special care, is quoted before you book. The quote you accept is the price you pay.',
         'Availability is never guaranteed until a booking is confirmed.',
+      ],
+    },
+    {
+      heading: 'Prices, payment and cancellations',
+      blocks: [
+        [
+          `Prices: as shown on the Services page, in South African rand. ${who.business.vatStatus}`,
+          `Payment: ${who.business.payment}`,
+          `Cancellations and refunds: ${who.business.cancellation}`,
+        ],
+        'If you agree a booking by email, WhatsApp or another electronic message, you may cancel it within 7 days without giving a reason and without a penalty (Electronic Communications and Transactions Act, section 44). Anything you already paid is refunded within 30 days. This does not apply to care that already started within those 7 days because you asked for it to.',
+        'Under the Consumer Protection Act (section 17) you may cancel an advance booking. A reasonable cancellation fee may apply as set out above, but none is charged if you cancel because you, or the person the booking was for, died or went into hospital.',
+        'If something goes wrong, please get in touch first so it can be put right. You may also contact the Consumer Goods and Services Ombud ([cgso.org.za](https://www.cgso.org.za)) or the National Consumer Commission ([thencc.org.za](https://www.thencc.org.za)).',
       ],
     },
     {

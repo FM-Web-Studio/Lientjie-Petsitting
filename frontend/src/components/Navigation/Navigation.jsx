@@ -44,7 +44,7 @@ export default function Navigation() {
       <header className={`${styles.bar} ${scrolled ? styles.scrolled : ''}`}>
         <div className={`container ${styles.inner}`}>
           <Link to="/" className={styles.logo} aria-label={`${brandName} - home`}>
-            <img src="/logo.png" alt="" className={styles.logoImg} width="44" height="44" />
+            <img src="/logo.webp" alt="" className={styles.logoImg} width="44" height="44" />
             {loaded
               ? <span className={styles.logoText}>{brandName}</span>
               : <Skeleton style={{ width: '9.5rem', height: '1.2rem' }} />}

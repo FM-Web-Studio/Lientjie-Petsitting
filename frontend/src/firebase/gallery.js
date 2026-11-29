@@ -1,9 +1,9 @@
 import {
-  collection, doc, getDocs, addDoc, updateDoc, deleteDoc,
+  collection, doc, getDocs, addDoc, updateDoc, deleteDoc, query, limit,
 } from 'firebase/firestore';
 import { ref, uploadBytesResumable, getDownloadURL, deleteObject } from 'firebase/storage';
 import { db, storage } from './app.js';
-import { COLLECTIONS, STORAGE_PREFIX } from './config.js';
+import { COLLECTIONS, STORAGE_PREFIX, PUBLIC_LIST_LIMIT } from './config.js';
 
 // How many images to upload at once. Small enough to stay gentle on mobile
 // memory, large enough to beat one-at-a-time latency.
@@ -96,7 +96,7 @@ async function uploadFiles(files, onProgress) {
 
 /** Fetch all posts, newest first by `order`. Public callers pass activeOnly = true. */
 export async function getAlbums(activeOnly = true) {
-  const snap = await getDocs(col());
+  const snap = await getDocs(query(col(), limit(PUBLIC_LIST_LIMIT)));
   return snap.docs
     .map((d) => ({ id: d.id, ...d.data() }))
     .filter((d) => !activeOnly || d.active !== false)

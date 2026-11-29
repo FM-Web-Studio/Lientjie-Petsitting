@@ -9,7 +9,7 @@ export const SITE_URL = 'https://lientjie-petsitting.web.app';
 export const SITE_NAME = "Lientjie's Petsitting";
 const HOME_TITLE = `${SITE_NAME} | Pet care in Roodepoort`;
 
-// Hosting caches images for a year, so a changed preview image needs a NEW file name.
+// Browsers cache images for a day and link-preview apps for much longer, so a changed preview image needs a NEW file name.
 export const SHARE_IMAGE = '/og/share.jpg';
 export const SHARE_ALT = "The Lientjie's Pawradise paw logo beside the words Lientjie's Petsitting, pet sitting, walking and care in Roodepoort";
 
@@ -67,9 +67,11 @@ export const PAGE_META = [
 ];
 
 // Pages that get their own noindex HTML file. The admin panel is deliberately NOT one of them:
-// hosting answers /admin with the ordinary 404 page (which still boots the app), so nothing
-// in the HTML, the response or robots.txt hints that an admin area exists.
+// hosting answers /admin with the ordinary 404 page (which still boots the app).
 export const PRIVATE_META = [];
+
+// Paths crawlers are asked to skip. /admin is also noindex by header (firebase.json) and by the 404 page.
+export const DISALLOW = ['/admin'];
 
 export const NOT_FOUND_META = { file: '404.html', title: titleFor('Page not found'), noindex: true };
 

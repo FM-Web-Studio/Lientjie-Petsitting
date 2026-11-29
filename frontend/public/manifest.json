@@ -1,15 +1,15 @@
 {
-  "short_name": "Lientjie Petsitting",
-  "name": "Lientjie Petsitting",
+  "name": "Lientjie's Petsitting",
+  "short_name": "Petsitting",
+  "description": "Loving, reliable pet sitting, walking and care in Roodepoort.",
   "icons": [
-    {
-      "src": "logo.png",
-      "sizes": "96x96 64x64 32x32 24x24 16x16",
-      "type": "image/png"
-    }
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
-  "start_url": ".",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#F0644E",
+  "background_color": "#FFF8EF"
 }

@@ -21,8 +21,11 @@ const APP_CHECK_SITE_KEY = import.meta.env.FIREBASE_APPCHECK_SITE_KEY || '';
 if (APP_CHECK_SITE_KEY) {
   // FIREBASE_APPCHECK_DEBUG_TOKEN (local dev only): empty or false = off, true = print a new debug
   // token in the browser console to register in App Check, anything else = that registered token.
-  const debugToken = String(import.meta.env.FIREBASE_APPCHECK_DEBUG_TOKEN ?? '').trim();
-  if (import.meta.env.DEV && debugToken && debugToken !== 'false') self.FIREBASE_APPCHECK_DEBUG_TOKEN = debugToken === 'true' ? true : debugToken;
+  // Read only inside the DEV check, so a local production build never ships the token.
+  if (import.meta.env.DEV) {
+    const debugToken = String(import.meta.env.FIREBASE_APPCHECK_DEBUG_TOKEN ?? '').trim();
+    if (debugToken && debugToken !== 'false') self.FIREBASE_APPCHECK_DEBUG_TOKEN = debugToken === 'true' ? true : debugToken;
+  }
   initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(APP_CHECK_SITE_KEY), isTokenAutoRefreshEnabled: true });
 }
 

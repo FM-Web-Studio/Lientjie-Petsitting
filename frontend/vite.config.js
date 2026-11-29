@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import {
-  SITE_NAME, SHARE_IMAGE, SHARE_ALT, PAGE_META, PRIVATE_META, NOT_FOUND_META, PERSON_SCHEMA, absoluteUrl,
+  SITE_NAME, SHARE_IMAGE, SHARE_ALT, PAGE_META, PRIVATE_META, NOT_FOUND_META, PERSON_SCHEMA, DISALLOW, absoluteUrl,
 } from './src/content/seo.js';
 
 const escape = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -57,15 +57,16 @@ const seoPages = () => ({
       else this.emitFile({ type: 'asset', fileName: page.file, source: render(page) });
     }
 
-    const urls = PAGE_META.map((p) => `  <url><loc>${absoluteUrl(p.path)}</loc></url>`).join('\n');
+    // The build date: every deploy rebuilds every page from the same content.
+    const lastmod = new Date().toISOString().slice(0, 10);
+    const urls = PAGE_META.map((p) => `  <url><loc>${absoluteUrl(p.path)}</loc><lastmod>${lastmod}</lastmod></url>`).join('\n');
     this.emitFile({
       type: 'asset',
       fileName: 'sitemap.xml',
       source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
     });
 
-    // Never list a private path here: robots.txt is public, so a Disallow line advertises the path.
-    const hidden = PRIVATE_META.map((p) => `Disallow: ${p.path}`).join('\n');
+    const hidden = [...PRIVATE_META.map((p) => p.path), ...DISALLOW].map((path) => `Disallow: ${path}`).join('\n');
     this.emitFile({
       type: 'asset',
       fileName: 'robots.txt',

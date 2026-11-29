@@ -23,22 +23,30 @@ service cloud.firestore {
              get(/databases/$(database)/documents/settings/admins).data.emails;
     }
 
+    // Public list queries must ask for at most this many documents, so no single query can
+    // read an ever-growing collection. Both sites' clients send limit(PUBLIC_LIST_LIMIT).
+    function boundedList() {
+      return request.query.limit <= 500;
+    }
+
     // Shared settings collection - admin allow-list, gallery categories, and the
     // editable site-content docs (portfolio_content, petsitting_content). Public
     // read so the sites can render; admin-only write. The admin list itself is
     // readable only by someone on it, which is all the portfolio's admin gate needs.
     match /settings/{docId} {
-      allow read: if docId != 'admins'
-                  || (request.auth != null
-                      && request.auth.token.email_verified == true
-                      && request.auth.token.email in resource.data.emails);
+      allow get: if docId != 'admins'
+                 || (request.auth != null
+                     && request.auth.token.email_verified == true
+                     && request.auth.token.email in resource.data.emails);
+      // Both sites only read these by id, so nobody needs to list them.
+      allow list: if isAdmin();
       allow write: if isAdmin();
     }
 
     // ── Portfolio ─────────────────────────────────────────────────────────────
-    match /portfolio_projects/{id}  { allow read: if true; allow write: if isAdmin(); }
-    match /portfolio_interests/{id} { allow read: if true; allow write: if isAdmin(); }
-    match /portfolio_bio/{id}       { allow read: if true; allow write: if isAdmin(); }
+    match /portfolio_projects/{id}  { allow get: if true; allow list: if boundedList() || isAdmin(); allow write: if isAdmin(); }
+    match /portfolio_interests/{id} { allow get: if true; allow list: if boundedList() || isAdmin(); allow write: if isAdmin(); }
+    match /portfolio_bio/{id}       { allow get: if true; allow list: if isAdmin(); allow write: if isAdmin(); }
 
     match /portfolio_messages/{id} {
       allow create: if false;
@@ -56,7 +64,8 @@ service cloud.firestore {
       // filter on approved == true will include a pending review and be rejected
       // as a whole. That is intentional - it is what stops the moderation queue
       // leaking through an unfiltered query.
-      allow read: if resource.data.approved == true || isAdmin();
+      allow get: if resource.data.approved == true || isAdmin();
+      allow list: if (resource.data.approved == true && boundedList()) || isAdmin();
       allow create: if false;
       allow update, delete: if isAdmin();
 
@@ -71,13 +80,14 @@ service cloud.firestore {
     // read. Collection-group queries are matched by this recursive path, not by
     // the nested rule above, so it needs its own read rule.
     match /{path=**}/petsitting_review_comments/{commentId} {
-      allow read: if resource.data.approved == true || isAdmin();
+      allow get: if resource.data.approved == true || isAdmin();
+      allow list: if (resource.data.approved == true && boundedList()) || isAdmin();
     }
 
     // ── Petsitting ──────────────────────────────────────────────────────────
-    match /petsitting_services/{id} { allow read: if true; allow write: if isAdmin(); }
-    match /petsitting_albums/{id}   { allow read: if true; allow write: if isAdmin(); }
-    match /petsitting_bio/{id}      { allow read: if true; allow write: if isAdmin(); }
+    match /petsitting_services/{id} { allow get: if true; allow list: if boundedList() || isAdmin(); allow write: if isAdmin(); }
+    match /petsitting_albums/{id}   { allow get: if true; allow list: if boundedList() || isAdmin(); allow write: if isAdmin(); }
+    match /petsitting_bio/{id}      { allow get: if true; allow list: if isAdmin(); allow write: if isAdmin(); }
 
     match /petsitting_messages/{id} {
       allow create: if false;

@@ -1,9 +1,9 @@
 import {
   collection, collectionGroup, doc, getDocs, updateDoc, deleteDoc,
-  query, where, orderBy, writeBatch,
+  query, where, orderBy, limit, writeBatch,
 } from 'firebase/firestore';
 import { db } from './app.js';
-import { COLLECTIONS, REVIEW_COMMENTS, REVIEW_LIMITS } from './config.js';
+import { COLLECTIONS, REVIEW_COMMENTS, REVIEW_LIMITS, PUBLIC_LIST_LIMIT } from './config.js';
 import { callPublic } from './functions.js';
 
 /*
@@ -55,7 +55,7 @@ const clip = (value, max) => String(value ?? '').trim().slice(0, max);
  * beats four.
  */
 export async function getApprovedReviews() {
-  const q = query(reviewsCol(), where('approved', '==', true), orderBy('createdAt', 'desc'));
+  const q = query(reviewsCol(), where('approved', '==', true), orderBy('createdAt', 'desc'), limit(PUBLIC_LIST_LIMIT));
   return mapDocs(await getDocs(q));
 }
 
@@ -75,6 +75,7 @@ export async function getApprovedCommentsByReview() {
     collectionGroup(db, REVIEW_COMMENTS),
     where('approved', '==', true),
     orderBy('createdAt', 'asc'),
+    limit(PUBLIC_LIST_LIMIT),
   );
   const snap = await getDocs(q);
   const byReview = {};

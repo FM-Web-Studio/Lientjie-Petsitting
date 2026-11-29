@@ -135,6 +135,18 @@ const CONTACT_PAGE_FIELDS = [
   { key: 'promiseText',  label: 'Promise - text',   type: 'textarea', default: "Your pet will be treated like family. I'll send regular updates and photos so you can relax knowing they're in great hands." },
 ];
 
+// ── Business details (terms of use and Services page) ──────────────────────
+// The Electronic Communications and Transactions Act (s43) and the Consumer Protection Act
+// expect these on a site that offers paid services. The [[OWNER: ...]] defaults show until filled in.
+const BUSINESS_FIELDS = [
+  { key: 'legalName',    label: 'Legal name',             type: 'text',     default: '[[OWNER: full legal name of the person or business]]' },
+  { key: 'legalStatus',  label: 'Legal status',           type: 'text',     default: '[[OWNER: legal status, e.g. sole proprietor, or company name and registration number]]' },
+  { key: 'address',      label: 'Physical address',       type: 'textarea', default: '[[OWNER: physical address where legal notices can be delivered]]' },
+  { key: 'vatStatus',    label: 'VAT status',             type: 'text',     default: '[[OWNER: VAT status, e.g. not VAT registered, so no VAT is charged]]' },
+  { key: 'payment',      label: 'Payment',                type: 'textarea', default: '[[OWNER: how and when to pay, e.g. EFT before the booking starts]]' },
+  { key: 'cancellation', label: 'Cancellation and refunds', type: 'textarea', default: '[[OWNER: cancellation and refund policy, e.g. notice needed and any fee]]' },
+];
+
 // ── Contact details (shared source of truth) ────────────────────────────────
 // Surfaced on the Contact page info cards, the About page, and the footer.
 export const CONTACT_INFO_FIELDS = [
@@ -158,6 +170,7 @@ export const COPY_SCHEMA = [
   { key: 'reviews',     label: 'Reviews',        fields: REVIEWS_FIELDS },
   { key: 'about',       label: 'About',          fields: ABOUT_FIELDS },
   { key: 'contactPage', label: 'Contact page',   fields: CONTACT_PAGE_FIELDS },
+  { key: 'business',    label: 'Business details', fields: BUSINESS_FIELDS },
 ];
 
 // Every group's field list, keyed by group - used by pages to resolve copy.
@@ -169,6 +182,7 @@ export const GROUP_FIELDS = {
   reviews:     REVIEWS_FIELDS,
   about:       ABOUT_FIELDS,
   contactPage: CONTACT_PAGE_FIELDS,
+  business:    BUSINESS_FIELDS,
   contact:     CONTACT_INFO_FIELDS,
 };
 

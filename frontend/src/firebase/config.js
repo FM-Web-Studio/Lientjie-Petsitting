@@ -13,6 +13,9 @@ export const REVIEW_COMMENTS = 'petsitting_review_comments';
 
 export const BIO_DOC = 'main';
 
+// firestore.rules refuses public list queries that do not ask for at most this many documents.
+export const PUBLIC_LIST_LIMIT = 500;
+
 export const STORAGE_PREFIX = 'petsitting';
 
 export const SERVICE_CATEGORIES = ['Walking', 'Sitting', 'Grooming', 'Transport', 'Other'];
@@ -28,7 +31,7 @@ export const DEFAULT_GALLERY_CATEGORIES = ['Dogs', 'Cats', 'Other Pets', 'Happy 
 export const PET_TYPES = ['Dog', 'Cat', 'Bird', 'Rabbit', 'Guinea Pig', 'Other'];
 
 // ── Reviews ─────────────────────────────────────────────────────────────────
-// Kept in sync with the length checks in firestore.rules - the form should stop
+// Kept in sync with the length checks in the postReview function - the form should stop
 // people before the server does, but the server is what actually enforces it.
 export const REVIEW_LIMITS = {
   authorName: { min: 2, max: 60 },
@@ -38,13 +41,13 @@ export const REVIEW_LIMITS = {
   comment: { min: 2, max: 700 },
 };
 
-// Kept in sync with petsitting_messages in firestore.rules.
+// Kept in sync with the sendMessage function, which enforces the same caps.
 export const CONTACT_LIMITS = {
   name: 100, email: 254, phone: 30, petName: 60, petType: 40, serviceInterest: 100, message: 5000,
 };
 
-// Loose on purpose, and never looser than the pattern firestore.rules checks.
-export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Same pattern the sendMessage function checks (functions/ in the Lientjie-Portfolio repo).
+export const EMAIL_PATTERN = /^[^\s@<>()[\],;:"]+@[^\s@<>()[\],;:"]+\.[^\s@<>()[\],;:"]{2,}$/;
 
 export const REVIEW_SORTS = [
   { key: 'newest', label: 'Newest' },

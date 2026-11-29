@@ -15,9 +15,10 @@ service firebase.storage {
 
     // create/update and delete are split on purpose. On a delete there is no
     // incoming file, so request.resource is null and these checks would fail.
+    // Raster images only: an SVG can carry script, so it is refused.
     function isImageUpload() {
       return request.resource.size < 15 * 1024 * 1024
-        && request.resource.contentType.matches('image/.*');
+        && request.resource.contentType.matches('image/(jpeg|png|webp|gif|avif|heic|heif)');
     }
 
     // Portfolio assets

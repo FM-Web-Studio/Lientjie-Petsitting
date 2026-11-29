@@ -37,6 +37,14 @@
   font-weight: 700;
 }
 
+.priceNote {
+  margin: 1.25rem auto 0;
+  max-width: 46rem;
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
 .custom {
   display: flex;
   align-items: center;

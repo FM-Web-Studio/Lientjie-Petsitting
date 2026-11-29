@@ -17,6 +17,7 @@ export default function Services() {
   const { services, loading, errors } = useData();
   const { copy } = useContent();
   const t = copy('services');
+  const business = copy('business');
   const error = errors.services;
   const [category, setCategory] = useState(ALL);
 
@@ -73,6 +74,12 @@ export default function Services() {
                 </Reveal>
               ))}
             </div>
+          )}
+
+          {!loading && !error && services.length > 0 && (
+            <p className={styles.priceNote}>
+              Prices are in South African rand. {business.vatStatus} Bookings, payment and cancellations are covered in the <Link to="/terms" className="link">terms</Link>.
+            </p>
           )}
 
           <Reveal className={styles.custom}>

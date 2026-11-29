@@ -37,6 +37,7 @@ function Legal({ build, other }) {
     phone: info.phone,
     location: info.location || bio?.location || 'Roodepoort, South Africa',
     site: window.location.host,
+    business: copy('business'),
   });
 
   usePageMeta({ title: doc.title });
