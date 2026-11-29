@@ -59,9 +59,9 @@ already send that limit, but the versions currently live do not. Deploy in this 
   `postLikes` and `rateLimits` (field `expireAt`). After the indexes deploy, check Firestore > TTL lists all four.
 - **App Check**: see the functions README. The functions enforce it in code. Leave Firestore and Storage
   unenforced: the portfolio only starts App Check on its contact page.
-- **Business details**: fill in Admin > Site Copy > Business details (legal name, legal status,
-  physical address, VAT status, payment, cancellation policy) and the phone and email under
-  Contact details. Until then the terms show `[[OWNER: ...]]` placeholders.
+- **Business details**: the legal name, legal status, physical address, VAT status, payment and
+  cancellation policy have defaults in `src/content/siteCopy.js`. Change them in Admin > Site
+  Copy > Business details, and keep the phone and email under Contact details current.
 
 ### When the custom domain is ready
 

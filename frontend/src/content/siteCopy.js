@@ -137,14 +137,14 @@ const CONTACT_PAGE_FIELDS = [
 
 // ── Business details (terms of use and Services page) ──────────────────────
 // The Electronic Communications and Transactions Act (s43) and the Consumer Protection Act
-// expect these on a site that offers paid services. The [[OWNER: ...]] defaults show until filled in.
+// expect these on a site that offers paid services. Admin > Site Copy > Business details overrides them.
 const BUSINESS_FIELDS = [
-  { key: 'legalName',    label: 'Legal name',             type: 'text',     default: '[[OWNER: full legal name of the person or business]]' },
-  { key: 'legalStatus',  label: 'Legal status',           type: 'text',     default: '[[OWNER: legal status, e.g. sole proprietor, or company name and registration number]]' },
-  { key: 'address',      label: 'Physical address',       type: 'textarea', default: '[[OWNER: physical address where legal notices can be delivered]]' },
-  { key: 'vatStatus',    label: 'VAT status',             type: 'text',     default: '[[OWNER: VAT status, e.g. not VAT registered, so no VAT is charged]]' },
-  { key: 'payment',      label: 'Payment',                type: 'textarea', default: '[[OWNER: how and when to pay, e.g. EFT before the booking starts]]' },
-  { key: 'cancellation', label: 'Cancellation and refunds', type: 'textarea', default: '[[OWNER: cancellation and refund policy, e.g. notice needed and any fee]]' },
+  { key: 'legalName',    label: 'Legal name',             type: 'text',     default: 'Lientjie Meiring' },
+  { key: 'legalStatus',  label: 'Legal status',           type: 'text',     default: 'Sole proprietor' },
+  { key: 'address',      label: 'Physical address',       type: 'textarea', default: 'Helderkruin, Roodepoort, South Africa' },
+  { key: 'vatStatus',    label: 'VAT status',             type: 'text',     default: 'Not registered for VAT, so no VAT is charged.' },
+  { key: 'payment',      label: 'Payment',                type: 'textarea', default: 'In full by EFT, either before the booking starts or after it ends, as agreed when the booking is confirmed. A travel cost is added for homes more than 5 km away.' },
+  { key: 'cancellation', label: 'Cancellation and refunds', type: 'textarea', default: 'Please give at least 48 hours’ notice to cancel a booking. There is no cancellation fee.' },
 ];
 
 // ── Contact details (shared source of truth) ────────────────────────────────
