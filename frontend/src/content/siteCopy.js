@@ -139,7 +139,7 @@ const CONTACT_PAGE_FIELDS = [
 // The Electronic Communications and Transactions Act (s43) and the Consumer Protection Act
 // expect these on a site that offers paid services. Admin > Site Copy > Business details overrides them.
 const BUSINESS_FIELDS = [
-  { key: 'legalName',    label: 'Legal name',             type: 'text',     default: 'Lientjie Meiring' },
+  { key: 'legalName',    label: 'Legal name',             type: 'text',     default: 'Jacqueline Meiring' },
   { key: 'legalStatus',  label: 'Legal status',           type: 'text',     default: 'Sole proprietor' },
   { key: 'address',      label: 'Physical address (optional)', type: 'textarea', default: '' },
   { key: 'vatStatus',    label: 'VAT status',             type: 'text',     default: 'Not registered for VAT, so no VAT is charged.' },
