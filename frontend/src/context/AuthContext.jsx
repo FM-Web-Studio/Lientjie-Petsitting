@@ -5,13 +5,12 @@ import { isListedAdmin } from '../firebase/auth.js';
 
 const AuthContext = createContext(null);
 
-// Remembers that this tab last had an admin signed in, so /admin can show a loading
-// skeleton instead of a 404 flash while sign-in is restored. Sign-in itself lasts
-// only for the browser session (firebase/auth.js), so the hint does too.
+// Remembers that this browser last had an admin signed in, so /admin can show a loading
+// skeleton instead of a 404 flash while the remembered sign-in is restored.
 const ADMIN_HINT_KEY = 'petsitting.adminSession';
-const readHint = () => { try { return sessionStorage.getItem(ADMIN_HINT_KEY) === '1'; } catch { return false; } };
+const readHint = () => { try { return localStorage.getItem(ADMIN_HINT_KEY) === '1'; } catch { return false; } };
 const writeHint = (on) => {
-  try { if (on) sessionStorage.setItem(ADMIN_HINT_KEY, '1'); else sessionStorage.removeItem(ADMIN_HINT_KEY); } catch { /* storage blocked */ }
+  try { if (on) localStorage.setItem(ADMIN_HINT_KEY, '1'); else localStorage.removeItem(ADMIN_HINT_KEY); } catch { /* storage blocked */ }
 };
 
 export function AuthProvider({ children }) {

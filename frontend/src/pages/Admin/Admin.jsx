@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
@@ -18,10 +18,6 @@ import styles from './Admin.module.css';
 import '../../styles/admin.css';
 
 const GROUPS = ['Home', 'Inbox', 'Content', 'Gallery', 'Identity'];
-
-// Signed out after this long with no clicks, typing or scrolling.
-const IDLE_LIMIT_MS = 30 * 60 * 1000;
-const IDLE_WARN_MS = IDLE_LIMIT_MS - 60 * 1000;
 
 const SECTIONS = [
   { id: 'overview', group: 'Home',     title: 'Overview',      icon: '🏡' },
@@ -78,35 +74,6 @@ export default function Admin() {
   }, []);
 
   useEffect(() => { if (isAdmin) refreshCounts(); }, [isAdmin, view, refreshCounts]);
-
-  /*
-   * Idle sign-out. Sign-in already ends when the browser closes (firebase/auth.js);
-   * this also closes the panel on a computer left unattended while it is still open.
-   */
-  const lastActive = useRef(Date.now());
-  const warned = useRef(false);
-  useEffect(() => {
-    if (!isAdmin) return undefined;
-    const bump = () => { lastActive.current = Date.now(); warned.current = false; };
-    const events = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
-    events.forEach((e) => window.addEventListener(e, bump, { passive: true }));
-    bump();
-    const timer = setInterval(() => {
-      const idle = Date.now() - lastActive.current;
-      if (idle >= IDLE_LIMIT_MS) {
-        // Leave first: once signed out, /admin is the 404 page.
-        navigate('/');
-        logOut().finally(() => addToast('You were signed out after 30 minutes without activity.', 'info', 8000));
-      } else if (idle >= IDLE_WARN_MS && !warned.current) {
-        warned.current = true;
-        addToast('Still there? You will be signed out in a minute unless you click or type something.', 'warning', 15000);
-      }
-    }, 15000);
-    return () => {
-      clearInterval(timer);
-      events.forEach((e) => window.removeEventListener(e, bump));
-    };
-  }, [isAdmin, addToast, navigate]);
 
   const badgeFor = (id) => {
     if (id === 'messages') return counts.unread;
