@@ -6,6 +6,7 @@ import {
 import { useToast } from '../../../../context/ToastContext.jsx';
 import Skeleton from '../../../../components/Skeleton';
 import StarRating from '../../../../components/StarRating';
+import KebabMenu from '../../../../components/KebabMenu';
 import styles from '../../Admin.module.css';
 
 /*
@@ -129,22 +130,13 @@ export default function ReviewsSection() {
   // ── Pieces ────────────────────────────────────────────────────────────────
 
   const reviewActions = (review) => (
-    <div className={styles.msgActions}>
-      <button
-        className={`btn btn-sm ${review.approved ? 'btn-secondary' : 'btn-teal'}`}
-        onClick={() => toggleReview(review)}
-        disabled={busy === review.id}
-      >
-        {review.approved ? 'Hide from site' : 'Publish'}
-      </button>
-      <button
-        className={`btn btn-sm ${styles.deleteBtn}`}
-        onClick={() => removeReview(review)}
-        disabled={busy === review.id}
-      >
-        Delete
-      </button>
-    </div>
+    <KebabMenu
+      ariaLabel={`More actions for ${review.authorName}'s review`}
+      items={[
+        { label: review.approved ? 'Hide from site' : 'Publish', onClick: () => toggleReview(review), disabled: busy === review.id },
+        { label: 'Delete', danger: true, onClick: () => removeReview(review), disabled: busy === review.id },
+      ]}
+    />
   );
 
   const commentRow = (comment, { showParent = false } = {}) => {
@@ -169,22 +161,13 @@ export default function ReviewsSection() {
           </p>
           <p className={styles.msgText}>{comment.body}</p>
         </div>
-        <div className={styles.msgActions}>
-          <button
-            className={`btn btn-sm ${comment.approved ? 'btn-secondary' : 'btn-teal'}`}
-            onClick={() => toggleComment(comment)}
-            disabled={busy === comment.id}
-          >
-            {comment.approved ? 'Hide' : 'Publish'}
-          </button>
-          <button
-            className={`btn btn-sm ${styles.deleteBtn}`}
-            onClick={() => removeComment(comment)}
-            disabled={busy === comment.id}
-          >
-            Delete
-          </button>
-        </div>
+        <KebabMenu
+          ariaLabel={`More actions for ${comment.authorName}'s comment`}
+          items={[
+            { label: comment.approved ? 'Hide' : 'Publish', onClick: () => toggleComment(comment), disabled: busy === comment.id },
+            { label: 'Delete', danger: true, onClick: () => removeComment(comment), disabled: busy === comment.id },
+          ]}
+        />
       </div>
     );
   };
@@ -270,11 +253,11 @@ export default function ReviewsSection() {
                           {review.serviceUsed && <span className={styles.serviceChip}>{review.serviceUsed}</span>}
                         </div>
                         <span className={styles.msgDate}>{fmt(review.createdAt)}</span>
+                        {reviewActions(review)}
                       </div>
                       <div className={styles.msgBody}>
                         {review.title && <p><strong>{review.title}</strong></p>}
                         <p className={styles.msgText}>{review.body}</p>
-                        {reviewActions(review)}
                       </div>
                     </div>
                   ))}
@@ -313,6 +296,7 @@ export default function ReviewsSection() {
                     {waiting > 0 && <span className={styles.unreadBadge}>{waiting} waiting</span>}
                   </div>
                   <span className={styles.msgDate}>{fmt(review.createdAt)}</span>
+                  {reviewActions(review)}
                 </div>
 
                 {expanded === review.id && (
@@ -320,7 +304,6 @@ export default function ReviewsSection() {
                     {review.title && <p><strong>{review.title}</strong></p>}
                     <p className={styles.msgText}>{review.body}</p>
                     <p className={styles.msgPhone}>❤️ {review.likes || 0} like(s)</p>
-                    {reviewActions(review)}
 
                     <div className={styles.reviewThread}>
                       <p className={styles.helpText} style={{ margin: '0 0 0.5rem' }}>

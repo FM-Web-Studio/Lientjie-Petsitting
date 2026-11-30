@@ -48,13 +48,13 @@ function PublicLayout() {
 /*
  * /admin for anyone who is not a signed-in admin: the ordinary 404 page, exactly
  * what any made-up address shows, so nothing hints that an admin area exists.
- * While sign-in is still being checked it shows the normal page skeleton, so an
- * admin reloading the panel does not see a 404 flash first.
+ * Only a tab that last had an admin signed in sees the page skeleton while sign-in
+ * is restored, so a returning admin gets no 404 flash and everyone else gets the 404 at once.
  * (The real lock is firestore.rules - this only keeps the door out of sight.)
  */
 function HiddenAdmin() {
-  const { loading } = useAuth();
-  return loading ? <PageSkeleton /> : <NotFound />;
+  const { loading, adminHint } = useAuth();
+  return loading && adminHint ? <PageSkeleton /> : <NotFound />;
 }
 
 function AppRoutes() {

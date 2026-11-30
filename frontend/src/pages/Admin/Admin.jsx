@@ -3,11 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
 import { useData } from '../../context/DataContext.jsx';
-import { signInWithGoogle, logOut } from '../../firebase/auth.js';
+import { logOut } from '../../firebase/auth.js';
 import { getMessages } from '../../firebase/contact.js';
 import { getAllReviews, getAllCommentsFlat } from '../../firebase/reviews.js';
 import OverviewSection from './sections/OverviewSection';
-import PageSkeleton from '../../components/PageSkeleton';
 import AboutSection from './sections/AboutSection';
 import ContactInfoSection from './sections/ContactInfoSection';
 import SiteCopySection from './sections/SiteCopySection';
@@ -36,7 +35,7 @@ const SECTIONS = [
 ];
 
 export default function Admin() {
-  const { user, isAdmin, loading } = useAuth();
+  const { user, isAdmin } = useAuth();
   const { addToast } = useToast();
   const { reload: reloadPublicData } = useData();
   const navigate = useNavigate();
@@ -50,7 +49,6 @@ export default function Admin() {
   const [view, setView] = useState('overview');
   const [counts, setCounts] = useState({ unread: 0, pendingReviews: 0, pendingComments: 0 });
   const [countsLoading, setCountsLoading] = useState(true);
-  const [signingIn, setSigningIn] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
 
   useEffect(() => {
@@ -96,10 +94,9 @@ export default function Admin() {
     const timer = setInterval(() => {
       const idle = Date.now() - lastActive.current;
       if (idle >= IDLE_LIMIT_MS) {
-        logOut().finally(() => {
-          navigate('/');
-          addToast('You were signed out after 30 minutes without activity.', 'info', 8000);
-        });
+        // Leave first: once signed out, /admin is the 404 page.
+        navigate('/');
+        logOut().finally(() => addToast('You were signed out after 30 minutes without activity.', 'info', 8000));
       } else if (idle >= IDLE_WARN_MS && !warned.current) {
         warned.current = true;
         addToast('Still there? You will be signed out in a minute unless you click or type something.', 'warning', 15000);
@@ -117,54 +114,11 @@ export default function Admin() {
     return 0;
   };
 
-  const handleSignIn = async () => {
-    setSigningIn(true);
-    try { await signInWithGoogle(); }
-    catch (err) {
-      if (err?.code !== 'auth/popup-closed-by-user') addToast('Sign-in failed. Please try again.', 'error');
-    } finally { setSigningIn(false); }
-  };
-
-  // Signing out leaves the panel for the home page; staying on /admin would show the 404.
+  // Leave for the home page first; once signed out, /admin is the 404 page.
   const handleSignOut = async () => {
-    try { await logOut(); navigate('/'); } catch { addToast('Sign-out failed.', 'error'); }
+    navigate('/');
+    try { await logOut(); } catch { addToast('Sign-out failed.', 'error'); }
   };
-
-  if (loading) return <PageSkeleton variant="admin" />;
-
-  if (!user) {
-    return (
-      <div className={`admin-scope ${styles.page}`}>
-        <div className={styles.authScreen}>
-          <div className={styles.authCard}>
-            <span className={styles.authIcon}>🐾</span>
-            <h2 className={styles.authTitle}>Petsitting Admin</h2>
-            <p className={styles.authSub}>Sign in with the Google account on the admin list. Other accounts cannot see or change anything.</p>
-            <button className="btn btn-primary" onClick={handleSignIn} disabled={signingIn}>
-              {signingIn ? 'Signing in…' : 'Sign in with Google'}
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (!isAdmin) {
-    return (
-      <div className={`admin-scope ${styles.page}`}>
-        <div className={styles.authScreen}>
-          <div className={styles.authCard}>
-            <span className={styles.authIcon}>🔒</span>
-            <p className={styles.notAllowed}>This area is private.</p>
-            <p className={styles.authSub}>
-              {user.email} is not on the admin list{user.emailVerified ? '' : ', and its email address is not verified'}.
-            </p>
-            <button className="btn btn-secondary" onClick={handleSignOut}>Sign Out</button>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   const activeSection = SECTIONS.find((s) => s.id === view) ?? SECTIONS[0];
 

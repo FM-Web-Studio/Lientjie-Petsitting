@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import {
-  SITE_NAME, SHARE_IMAGE, SHARE_ALT, PAGE_META, PRIVATE_META, NOT_FOUND_META, PERSON_SCHEMA, DISALLOW, absoluteUrl,
+  SITE_NAME, SHARE_IMAGE, SHARE_ALT, PAGE_META, PRIVATE_META, NOT_FOUND_META, PERSON_SCHEMA, absoluteUrl,
 } from './src/content/seo.js';
 
 const escape = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -66,7 +66,7 @@ const seoPages = () => ({
       source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
     });
 
-    const hidden = [...PRIVATE_META.map((p) => p.path), ...DISALLOW].map((path) => `Disallow: ${path}`).join('\n');
+    const hidden = PRIVATE_META.map((p) => `Disallow: ${p.path}`).join('\n');
     this.emitFile({
       type: 'asset',
       fileName: 'robots.txt',

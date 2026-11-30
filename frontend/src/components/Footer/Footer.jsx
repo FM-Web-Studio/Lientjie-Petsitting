@@ -1,55 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useContent } from '../../context/ContentContext.jsx';
-import { useAuth } from '../../context/AuthContext.jsx';
-import { useToast } from '../../context/ToastContext.jsx';
-import { signInWithGoogle, logOut, isListedAdmin } from '../../firebase/auth.js';
+import useSecretAdminEntry from '../../hooks/useSecretAdminEntry.js';
 import { NAV_LINKS } from '../Navigation/Navigation.jsx';
 import styles from './Footer.module.css';
-
-const SECRET_TAPS = 5;
-const SECRET_WINDOW_MS = 3000;
-
-/*
- * The hidden way into the admin panel: tap the copyright line five times within
- * three seconds. There is no visible admin link anywhere on the public site.
- * Anyone who stumbles on it only gets a Google sign-in, and an account that is
- * not on the admin list is signed straight back out. firestore.rules is what
- * actually keeps everyone else out; this only keeps the door out of sight.
- */
-function useSecretAdminEntry() {
-  const { isAdmin } = useAuth();
-  const { addToast } = useToast();
-  const navigate = useNavigate();
-  const taps = useRef([]);
-  const [goAdmin, setGoAdmin] = useState(false);
-
-  // Navigate only once the app itself knows this is an admin, so /admin opens the panel, not the 404.
-  useEffect(() => {
-    if (goAdmin && isAdmin) { setGoAdmin(false); navigate('/admin'); }
-  }, [goAdmin, isAdmin, navigate]);
-
-  return async () => {
-    const now = Date.now();
-    taps.current = [...taps.current.filter((t) => now - t < SECRET_WINDOW_MS), now];
-    if (taps.current.length < SECRET_TAPS) return;
-    taps.current = [];
-    if (isAdmin) { navigate('/admin'); return; }
-    try {
-      const user = await signInWithGoogle();
-      if (user.emailVerified && await isListedAdmin(user.email)) {
-        setGoAdmin(true);
-      } else {
-        await logOut();
-        addToast('That account cannot open this.', 'error');
-      }
-    } catch (err) {
-      if (err?.code !== 'auth/popup-closed-by-user' && err?.code !== 'auth/cancelled-popup-request') {
-        addToast('Sign-in did not work. Please try again.', 'error');
-      }
-    }
-  };
-}
 
 export default function Footer() {
   const onSecretTap = useSecretAdminEntry();

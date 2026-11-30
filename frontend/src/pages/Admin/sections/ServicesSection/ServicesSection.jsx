@@ -67,6 +67,17 @@ export default function ServicesSection() {
     load();
   };
 
+  const menuFor = (svc) => (
+    <KebabMenu
+      ariaLabel={`More actions for ${svc.name}`}
+      items={[
+        { label: 'Edit', onClick: () => openEdit(svc) },
+        { label: svc.active ? 'Hide' : 'Show', onClick: () => toggleActive(svc) },
+        { label: 'Delete', danger: true, onClick: () => remove(svc) },
+      ]}
+    />
+  );
+
   return (
     <div>
       <div className={styles.sectionHeader}>
@@ -104,15 +115,8 @@ export default function ServicesSection() {
                   <td><strong>{svc.name}</strong><br /><small>{svc.category}</small></td>
                   <td>R{svc.price} / {svc.priceUnit}</td>
                   <td>{svc.duration || '-'}</td>
-                  <td>
-                    <button className={`badge ${svc.active ? styles.badgeActive : styles.badgeInactive}`} onClick={() => toggleActive(svc)} title="Toggle active">
-                      {svc.active ? 'Active' : 'Hidden'}
-                    </button>
-                  </td>
-                  <td className={styles.actions}>
-                    <button className="btn btn-secondary btn-sm" onClick={() => openEdit(svc)}>Edit</button>
-                    <button className={`btn btn-sm ${styles.deleteBtn}`} onClick={() => remove(svc)}>Delete</button>
-                  </td>
+                  <td><span className={`badge ${svc.active ? styles.badgeActive : styles.badgeInactive}`}>{svc.active ? 'Active' : 'Hidden'}</span></td>
+                  <td>{menuFor(svc)}</td>
                 </tr>
               ))}
             </tbody>
@@ -129,18 +133,9 @@ export default function ServicesSection() {
               <strong>{svc.name}</strong>
               <small>{svc.category}</small>
               <span className={styles.servicePrice}>R{svc.price} / {svc.priceUnit}{svc.duration ? ` · ${svc.duration}` : ''}</span>
-              <button className={`badge ${svc.active ? styles.badgeActive : styles.badgeInactive}`} onClick={() => toggleActive(svc)}>
-                {svc.active ? 'Active' : 'Hidden'}
-              </button>
+              <span className={`badge ${svc.active ? styles.badgeActive : styles.badgeInactive}`}>{svc.active ? 'Active' : 'Hidden'}</span>
             </div>
-            <KebabMenu
-              ariaLabel={`Actions for ${svc.name}`}
-              items={[
-                { label: 'Edit', onClick: () => openEdit(svc) },
-                { label: svc.active ? 'Hide' : 'Show', onClick: () => toggleActive(svc) },
-                { label: 'Delete', danger: true, onClick: () => remove(svc) },
-              ]}
-            />
+            {menuFor(svc)}
           </div>
         ))}
       </div>

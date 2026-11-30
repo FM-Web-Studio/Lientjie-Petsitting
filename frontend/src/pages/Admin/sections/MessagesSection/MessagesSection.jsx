@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { getMessages, markMessageRead, deleteMessage } from '../../../../firebase/contact.js';
 import { useToast } from '../../../../context/ToastContext.jsx';
 import Skeleton from '../../../../components/Skeleton';
+import KebabMenu from '../../../../components/KebabMenu';
 import styles from '../../Admin.module.css';
 
 export default function MessagesSection() {
@@ -69,16 +70,19 @@ export default function MessagesSection() {
                 {msg.serviceInterest && <span className={styles.serviceChip}>{msg.serviceInterest}</span>}
               </div>
               <span className={styles.msgDate}>{fmt(msg.createdAt)}</span>
+              <KebabMenu
+                ariaLabel={`More actions for the message from ${msg.name}`}
+                items={[
+                  { label: msg.read ? 'Mark unread' : 'Mark read', onClick: () => toggleRead(msg) },
+                  { label: 'Reply by email', onClick: () => { window.location.href = `mailto:${msg.email}`; } },
+                  { label: 'Delete', danger: true, onClick: () => remove(msg) },
+                ]}
+              />
             </div>
             {expanded === msg.id && (
               <div className={styles.msgBody}>
                 <p className={styles.msgText}>{msg.message}</p>
                 {msg.phone && <p className={styles.msgPhone}>📞 {msg.phone}</p>}
-                <div className={styles.msgActions}>
-                  <button className="btn btn-secondary btn-sm" onClick={() => toggleRead(msg)}>{msg.read ? 'Mark Unread' : 'Mark Read'}</button>
-                  <a href={`mailto:${msg.email}`} className="btn btn-teal btn-sm">Reply by Email</a>
-                  <button className={`btn btn-sm ${styles.deleteBtn}`} onClick={() => remove(msg)}>Delete</button>
-                </div>
               </div>
             )}
           </div>

@@ -67,11 +67,9 @@ export const PAGE_META = [
 ];
 
 // Pages that get their own noindex HTML file. The admin panel is deliberately NOT one of them:
-// hosting answers /admin with the ordinary 404 page (which still boots the app).
+// hosting answers /admin with the ordinary 404 page (which still boots the app), and robots.txt
+// does not list it either, since a Disallow line would only advertise the path.
 export const PRIVATE_META = [];
-
-// Paths crawlers are asked to skip. /admin is also noindex by header (firebase.json) and by the 404 page.
-export const DISALLOW = ['/admin'];
 
 export const NOT_FOUND_META = { file: '404.html', title: titleFor('Page not found'), noindex: true };
 

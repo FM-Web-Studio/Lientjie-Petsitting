@@ -9,6 +9,7 @@ import { useToast } from '../../../../context/ToastContext.jsx';
 import { getGalleryCategories, saveGalleryCategories } from '../../../../firebase/categories.js';
 import Skeleton from '../../../../components/Skeleton';
 import SearchableDropdown from '../../../../components/SearchableDropdown';
+import KebabMenu from '../../../../components/KebabMenu';
 import styles from '../../Admin.module.css';
 
 const optionsFor = (categories, current) =>
@@ -309,8 +310,13 @@ export default function GallerySection() {
                       {uploading ? `Uploading… ${Math.round(addProgress * 100)}%` : '+ Add photos'}
                       <input type="file" accept="image/*" multiple hidden disabled={busy} onChange={(e) => addMore(post, e.target)} />
                     </label>
-                    <button className="btn btn-secondary btn-sm" onClick={() => toggleActive(post)} disabled={busy}>{post.active ? 'Hide' : 'Show'}</button>
-                    <button className={`btn btn-sm ${styles.deleteBtn}`} onClick={() => removePost(post)} disabled={busy}>Delete</button>
+                    <KebabMenu
+                      ariaLabel={`More actions for ${post.title || post.caption?.slice(0, 40) || 'this post'}`}
+                      items={[
+                        { label: post.active ? 'Hide' : 'Show', onClick: () => toggleActive(post), disabled: busy },
+                        { label: 'Delete', danger: true, onClick: () => removePost(post), disabled: busy },
+                      ]}
+                    />
                   </div>
                 </div>
               </div>
