@@ -119,7 +119,7 @@ export default function Home() {
             <div className={styles.blobPhoto}>
               {loading && <Skeleton style={{ position: 'absolute', inset: 0, borderRadius: 0 }} />}
               {!loading && (heroImage
-                ? <SmartImage src={heroImage} alt={bio?.name ? `${bio.name} with a happy pet` : 'A happy pet'} fetchpriority="high" />
+                ? <SmartImage src={heroImage} alt={bio?.name ? `${bio.name} with a happy pet` : 'A happy pet'} fetchPriority="high" />
                 : <span className={styles.blobEmoji} aria-hidden="true">🐶</span>)}
             </div>
 
