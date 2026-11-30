@@ -127,7 +127,7 @@ export const termsOfUse = (who) => ({
           `Legal status: ${who.business.legalStatus}.`,
           who.business.address
             ? `Physical address for legal notices: ${who.business.address}.`
-            : 'Legal notices: by email, using the contact details below.',
+            : `Legal notices: ${who.email ? `by email to [${who.email}](mailto:${who.email})` : 'through the [contact page](/contact)'}.`,
           `Area served: ${who.location}.`,
           `Contact: ${reachLine(who)}.`,
           `Website: ${who.site}.`,
