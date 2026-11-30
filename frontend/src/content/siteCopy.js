@@ -141,7 +141,7 @@ const CONTACT_PAGE_FIELDS = [
 const BUSINESS_FIELDS = [
   { key: 'legalName',    label: 'Legal name',             type: 'text',     default: 'Lientjie Meiring' },
   { key: 'legalStatus',  label: 'Legal status',           type: 'text',     default: 'Sole proprietor' },
-  { key: 'address',      label: 'Physical address',       type: 'textarea', default: 'Helderkruin, Roodepoort, South Africa' },
+  { key: 'address',      label: 'Physical address (optional)', type: 'textarea', default: '' },
   { key: 'vatStatus',    label: 'VAT status',             type: 'text',     default: 'Not registered for VAT, so no VAT is charged.' },
   { key: 'payment',      label: 'Payment',                type: 'textarea', default: 'In full by EFT, either before the booking starts or after it ends, as agreed when the booking is confirmed. A travel cost is added for homes more than 5 km away.' },
   { key: 'cancellation', label: 'Cancellation and refunds', type: 'textarea', default: 'Please give at least 48 hours’ notice to cancel a booking. There is no cancellation fee.' },
